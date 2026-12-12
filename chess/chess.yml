@@ -1,0 +1,26 @@
+## CHESS ANALYZER ##
+# Analyse de parties (PGN) avec Stockfish, revue façon chess.com — chess.${DOMAIN_NAME}
+services:
+  chess:
+    build: ./build
+    image: chess-analyzer:local
+    container_name: chess
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 512M
+    environment:
+      TZ: Europe/Paris
+      ANALYSIS_DEPTH: 16        # profondeur Stockfish par position
+      ENGINE_THREADS: 2
+      ENGINE_HASH_MB: 128
+      MAX_CONCURRENT: 1         # analyses simultanées (les autres attendent)
+    ports:
+      - 127.0.0.1:6080:8000
+    networks:
+      - apps

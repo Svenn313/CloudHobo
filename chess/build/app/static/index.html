@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue de partie</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>♞ Revue de partie</h1>
+  <button id="newBtn" class="ghost" hidden>Nouvelle partie</button>
+</header>
+
+<section id="input">
+  <div class="tabs">
+    <button class="tab on" data-tab="paste">Coller un PGN</button>
+    <button class="tab" data-tab="import">Mes parties</button>
+  </div>
+
+  <div id="tab-paste">
+    <p class="hint">Colle le PGN de ta partie (chess.com : <em>Partager → PGN</em>, lichess : <em>Partager &amp; exporter</em>).</p>
+    <textarea id="pgn" spellcheck="false" placeholder='[Event "Live Chess"]&#10;[White "moi"]&#10;[Black "lui"]&#10;&#10;1. e4 e5 2. Nf3 Nc6 3. Bc4 ...'></textarea>
+  </div>
+
+  <div id="tab-import" hidden>
+    <form id="importForm" class="import-form">
+      <div class="seg">
+        <label><input type="radio" name="site" value="chesscom" checked><span>chess.com</span></label>
+        <label><input type="radio" name="site" value="lichess"><span>lichess</span></label>
+      </div>
+      <input id="user" placeholder="Nom d'utilisateur" autocomplete="off" spellcheck="false" required>
+      <button type="submit">Charger</button>
+    </form>
+    <div id="gameList"></div>
+  </div>
+
+  <div class="row">
+    <button id="analyzeBtn">Analyser</button>
+    <span id="status"></span>
+  </div>
+  <div id="progress" hidden><div id="bar"></div></div>
+</section>
+
+<main id="review" hidden>
+  <div class="board-col">
+    <div class="player top" id="playerTop"></div>
+    <div class="board-wrap">
+      <div id="evalbar"><div id="evalfill"></div><span id="evaltext"></span></div>
+      <div id="board"></div>
+    </div>
+    <div class="player bottom" id="playerBottom"></div>
+    <div class="controls">
+      <button data-nav="start" title="Début (↑)">⏮</button>
+      <button data-nav="prev" title="Précédent (←)">◀</button>
+      <button data-nav="next" title="Suivant (→)">▶</button>
+      <button data-nav="end" title="Fin (↓)">⏭</button>
+      <button id="flipBtn" title="Retourner (f)">⇅</button>
+      <button id="bestBtn" title="Afficher le meilleur coup (b)" class="on">➚</button>
+    </div>
+  </div>
+
+  <div class="side-col">
+    <div class="card" id="moveInfo"></div>
+    <div class="card" id="pvCard"></div>
+    <div class="card">
+      <svg id="graph" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="card" id="summary"></div>
+    <div class="card moves-card"><div id="moves"></div></div>
+  </div>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

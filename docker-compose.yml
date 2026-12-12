@@ -26,6 +26,7 @@ include:
   - wiremission/wiremission.yml
   - prim/prim.yml
   - ibmmq/ibmmq.yml
+  - chess/chess.yml
   
   # ┌─────────────────────────────────────┐
   # │          DISABLED SERVICES          │

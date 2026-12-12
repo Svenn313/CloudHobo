@@ -23,6 +23,7 @@ This repo contains all the configuration files to spin up my services.
 | **Postfix** | SMTP Server |
 | **PRIM** | Alertes Telegram retards/suppressions trains (API PRIM IDFM) |
 | **IBM MQ** | 2 queue managers (QM1, QM2) with web console |
+| **Chess analyzer** | Revue de parties PGN avec Stockfish, façon chess.com (chess.larlar.fr) |
 
 ## Usage
 
